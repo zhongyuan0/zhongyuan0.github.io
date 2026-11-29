@@ -181,6 +181,10 @@ address {
   margin: 0 auto;
   padding: 0 clamp(16px, 4vw, 2.5rem);
 }
+/* Pages with a single column of text (Research, CV, the reading lists) are centred: label column + gap + measure. */
+main.narrow {
+  max-width: calc(var(--margin-col) + var(--gap) + var(--measure) + 2 * clamp(16px, 4vw, 2.5rem));
+}
 
 /* ---------- Header ---------- */
 .site-header .wrap {

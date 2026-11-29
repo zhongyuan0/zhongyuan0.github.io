@@ -369,7 +369,7 @@ main_total = sum(len(m) for m, _ in streams.values())
 core_n = sum(r['n'] >= CORE for r in readings)
 
 
-def page(path, title, desc, current_main, head, body, mark='', extra_head=''):
+def page(path, title, desc, current_main, head, body, mark='', extra_head='', narrow=True):
     return f'''<!doctype html>
 <html lang="en">
   <head>
@@ -408,7 +408,7 @@ def page(path, title, desc, current_main, head, body, mark='', extra_head=''):
       </div>
     </header>
 
-    <main id="main" class="wrap">
+    <main id="main" class="wrap{' narrow' if narrow else ''}">
       <header class="page-head">
 {mark}        <div>
 {head}        </div>
@@ -741,14 +741,14 @@ def write(path, text):
 
 write(ROOT + '/readings/index.html',
       page('/readings/', 'Reading Lists', f'Organization theory and strategy readings from {N} PhD syllabi, grouped into numbered streams and sub-streams.',
-           True, hub_head, hub_body))
+           True, hub_head, hub_body, narrow=False))
 for i, key in enumerate(ORDER):
     write(ROOT + url(key) + 'index.html', stream_page(i, key))
 write(ROOT + '/readings/more/index.html', redirect)
 write(ROOT + '/readings/search/readings.json', search_json)
 write(ROOT + '/readings/network/index.html',
       page('/readings/network/', 'How the Readings Are Assigned Together', f'A co-assignment network of {core.number_of_nodes()} organization theory and strategy readings from {N} PhD syllabi.',
-           True, nw_head, nw_body,
+           True, nw_head, nw_body, narrow=False,
            extra_head=f'    <script src="/assets/js/readings-network.js?v={CSS_V}" defer></script>\n'
                       f'    <script type="application/json" id="nw-data">{json.dumps(nw_data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")}</script>\n'))
 write(ROOT + '/readings/writing/index.html',
