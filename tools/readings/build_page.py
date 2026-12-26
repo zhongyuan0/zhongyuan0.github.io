@@ -456,11 +456,29 @@ hub_head = f'''          <h1>Reading lists</h1>
             <label for="rl-q">Search all readings</label>
             <span class="rl-search-row"><input id="rl-q" name="q" type="search" placeholder="Author, title, journal or year" autocomplete="off" /><button type="submit">Search</button></span>
           </form>
-          <p class="rl-canon-link">Where to start: <a href="/readings/canon/">the {len(canon)} most assigned readings</a>, those in {CANON} or more of the {N} sources.
-            Or see <a href="/readings/network/">how the readings are assigned together</a>, a map drawn from the syllabi themselves.</p>
-          <p class="rl-canon-link">Writing one: <a href="/readings/writing/">what to read before writing each part of a paper</a>, from the introduction to the response to reviewers.</p>
 '''
-hub_body = f'''      <section class="rl-tree" aria-labelledby="tree-h">
+craft_links = ''.join(
+    f'<a href="{url(k)}"><span class="rl-no">{NUM[k]}</span> {esc(names[k])}</a>' for k in CRAFT)
+hub_body = f'''      <nav class="band rl-entries" aria-labelledby="entries-h">
+        <h2 class="label" id="entries-h">Start here</h2>
+        <ul class="body">
+          <li>
+            <h3><a href="/readings/canon/">Most assigned readings</a></h3>
+            <p>The {len(canon)} readings that appear in {CANON} or more of the {N} sources. The place to begin.</p>
+          </li>
+          <li>
+            <h3><a href="/readings/network/">Map of the readings</a></h3>
+            <p>How the readings are assigned together, drawn from the syllabi themselves.</p>
+          </li>
+          <li>
+            <h3><a href="/readings/writing/">Writing the paper</a></h3>
+            <p>What to read before writing each part of a paper, from the introduction to the response to reviewers.</p>
+            <p class="rl-entry-sub">{craft_links}</p>
+          </li>
+        </ul>
+      </nav>
+
+      <section class="rl-tree" aria-labelledby="tree-h">
         <h2 class="visually-hidden" id="tree-h">Theory tree</h2>
         <div class="rl-tree-figure">
           {tree.svg(totals, tree_names, NUM, href=url)}

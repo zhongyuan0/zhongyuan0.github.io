@@ -942,8 +942,48 @@ address {
 .rl-decades {
   padding-top: 2.4rem;
 }
-.page-head p.rl-canon-link {
-  margin-top: 1.2rem;
+/* Entry points on the hub: most assigned readings, the map, Writing the paper */
+.rl-entries {
+  padding-top: 2.6rem;
+}
+.rl-entries > .body {
+  max-width: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.6rem 2.2rem;
+}
+.rl-entries li {
+  border-top: 2px solid var(--indigo);
+  padding-top: 0.7rem;
+}
+.rl-entries h3 {
+  font-size: var(--step-1);
+  font-weight: 400;
+  line-height: 1.25;
+}
+.rl-entries h3 a {
+  color: var(--ink);
+  text-decoration-color: transparent;
+}
+.rl-entries h3 a:hover {
+  color: var(--indigo);
+  text-decoration-color: currentColor;
+}
+.rl-entries p {
+  margin-top: 0.4rem;
+  color: var(--ink-soft);
+  font-size: var(--step--1);
+  line-height: 1.5;
+}
+.rl-entries .rl-entry-sub {
+  margin-top: 0.6rem;
+}
+.rl-entries .rl-entry-sub a {
+  display: block;
+  width: fit-content;
+}
+.rl-entries .rl-no {
+  font-variant-numeric: lining-nums;
 }
 
 /* Co-assignment network */
@@ -1434,6 +1474,10 @@ main.cv .cv-group + .cv-group {
   }
   .rl-toc ol {
     columns: 1;
+  }
+  .rl-entries > .body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.2rem;
   }
   .rl-tree:not(.nw-figure) {
     display: none; /* the tree is unreadable at phone width; the stream list below serves instead */
